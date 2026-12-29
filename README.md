@@ -47,6 +47,13 @@ Search, a link to each recipe, ticks for ingredients and steps (saved on that de
 scaling, and grams for cup measures. Scaled amounts and grams are extras, not from the recipe sources;
 cup weights come from King Arthur Baking's ingredient weight chart.
 
+## Backups
+
+- **GitHub** holds everything that has been committed and pushed.
+- **OneDrive** `Backups\TR Bakes` gets a dated zip of the whole folder, history included, from `tools/backup.js`.
+  The Windows scheduled task "TR Bakes backup" runs it every hour while you are signed in; it saves only when something changed and keeps the newest 60.
+- To restore, unzip a copy into a new empty folder. If you move the project, or use another computer, create the task again.
+
 ## Monthly recipe refresh
 
 This copy does not refresh itself. Once a month, edit `js/data.js` following the rules in `CLAUDE.md`, then run the tests.
