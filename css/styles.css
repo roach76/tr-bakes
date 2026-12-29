@@ -1,0 +1,15 @@
+:root{--bg:#fbf6ef;--card:#fff;--ink:#2b211b;--mut:#75655a;--line:#e8dccd;--acc:#b4481f;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1512;--card:#261e19;--ink:#f4ebe2;--mut:#b5a497;--line:#40332a;--acc:#f08a5b;--on:#1b1512}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:420px;margin:auto;padding:20px 16px 32px}h1{font-size:1.45rem;margin:0 0 4px}p{margin:0;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:12px;min-height:48px;cursor:pointer}
+.units{display:flex;gap:8px;margin-top:14px}.units button{flex:1}.units button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
+label{display:block;font-weight:600;margin-bottom:6px}.row{display:flex;gap:8px}.row+label{margin-top:14px}.row button{width:56px;font-size:1.5rem}
+select{width:100%;min-height:48px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 10px}select+label,#flwrap+label{margin-top:14px}#flwrap label{margin-top:14px}
+input{flex:1;min-width:0;font:600 1.6rem system-ui;text-align:center;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.out{text-align:center}.big{font-size:3.6rem;font-weight:700;color:var(--acc);line-height:1.1}
+.alt{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+details{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}summary{font-weight:600;cursor:pointer;min-height:32px}h3{font-size:1rem;margin:12px 0 0}a{color:var(--acc)}ol{margin:8px 0;padding-left:20px}
+ul{margin:8px 0 0;padding-left:18px}li{margin-top:6px}small{display:block;color:var(--mut);margin-top:14px}
+a{overflow-wrap:anywhere}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips button{min-height:40px;padding:0 14px}.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}#flournote{margin-top:10px}h2{font-size:1.1rem;margin:18px 0 0;color:var(--acc)}.mine{text-align:center;border:2px solid var(--acc);border-radius:12px;padding:10px;margin:8px 0}.mine button{margin-top:8px;padding:0 12px;min-height:40px}

@@ -1,0 +1,6 @@
+{
+  "name": "tr-bakes",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "test": "node --test tests/smoke.test.js" }
+}

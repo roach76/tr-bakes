@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TR Bakes</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main>
+<h1>TR Bakes</h1><p>Tap a recipe to get its oven setting</p>
+<div class="units"><button id="uc" aria-pressed="true">°C</button><button id="uf" aria-pressed="false">°F</button></div>
+<div id="chips" class="chips" role="group" aria-label="Recipe categories"></div>
+<p id="flournote" hidden>No wheat flour in these, but check the labels of fillings and other packaged ingredients if you’re avoiding gluten.</p>
+<div class="card" id="rcard"><strong>Recipes</strong><p>Ingredients, amounts and step order follow each linked source; the wording is shortened, so open the link for the full text and tips. Where a source doesn’t say fan or conventional, this page treats its temperature as conventional. Ratings were seen on 28 Dec 2026 and can change. Optional add-ons are mine; several contain nuts, dairy or sesame.</p><div id="recipes"></div></div>
+<div class="card" id="tcard"><strong>Trending now</strong><p>Popular in 2026, checked on 28 Dec 2026. Ingredients and steps follow each source, in short wording; not tested by me.</p><div id="trending"></div></div>
+<div id="conv-top">
+<div class="card">
+<label for="item">What are you baking?</label><select id="item"></select>
+<div id="flwrap"><label for="flavour">Flavour or filling</label><select id="flavour"></select></div>
+<label for="pan">Pan or tray</label><select id="pan"><option value="0">Light-coloured metal</option><option value="1">Dark or non-stick metal</option><option value="1">Glass or ceramic</option><option value="0">Aluminium (uncoated)</option></select>
+<label for="size">Size</label><select id="size"><option value="s">Small or shallow</option><option value="m" selected>Standard</option><option value="l">Large or deep</option></select>
+</div>
+<div class="card">
+<p style="margin-bottom:12px">Typical values are filled in. Use your recipe's if you have them.</p>
+<label for="top">Top heat</label><div class="row"><button data-f="top" data-d="-5" aria-label="Lower top">−</button><input id="top" type="number" inputmode="numeric" value="200"><button data-f="top" data-d="5" aria-label="Raise top">+</button></div>
+<label for="bot">Bottom heat</label><div class="row"><button data-f="bot" data-d="-5" aria-label="Lower bottom">−</button><input id="bot" type="number" inputmode="numeric" value="180"><button data-f="bot" data-d="5" aria-label="Raise bottom">+</button></div>
+</div>
+<div class="card out" aria-live="polite"><p id="mode">Set your fan oven to</p><div class="big" id="fan"></div>
+<div class="alt"><span id="altl">Without fan</span><strong id="conv"></strong></div><div class="alt"><span>Typical time</span><strong id="time"></strong></div><p id="why"></p></div>
+<div class="card"><strong>Baking tips</strong><ul id="tips"></ul></div>
+</div>
+<small>A rule of thumb: average of top and bottom (bottom counts for 65% for pizza, egg tarts, focaccia, ciabatta and baguette), then lower by 20°C (25°F) for fan, rounded to the nearest 5. Dark, glass or ceramic pans and large bakes are each lowered by a further 10°C (15°F). Times and preset temperatures are typical starting points. Ovens vary, so check with an oven thermometer.</small>
+</main>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
