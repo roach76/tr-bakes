@@ -28,7 +28,7 @@ To run the tests (needs Node 18 or later): `npm test`, or **Terminal > Run Task 
 
 Average the top and bottom heat (bottom counts for 65% for pizza, egg tarts, focaccia, ciabatta and baguette).
 Subtract 10°C (15°F) for a dark, non-stick, glass or ceramic pan, and the same again for a large or deep bake.
-Subtract 20°C (25°F) for fan, then round to the nearest 5.
+Subtract 20°C (25°F) for fan, then round to the nearest 5. Where a source states its own fan figure that differs, that figure is used (`sourceFan` in `js/data.js`).
 This is a rule of thumb and has not been oven-tested.
 
 ## Using it on a phone

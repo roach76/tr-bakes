@@ -19,7 +19,7 @@ function load() {
   $('pan').selectedIndex = 3; $('pan').value = 0; $('size').value = 'm';
   const Option = function (name, value) { const o = new El('opt'); o.textContent = name; o.value = value; return o; };
   const ctx = vm.createContext({ Option, document: { getElementById: $, createElement: t => new El(t), querySelectorAll: () => [] } });
-  vm.runInContext(read('data.js') + read('app.js') + ';globalThis.api={cards,items,recipes,fill,calc}', ctx);
+  vm.runInContext(read('data.js') + read('app.js') + ';globalThis.api={cards,items,recipes,cats,trending,trendCat,fill,calc}', ctx);
   return { $, ...ctx.api };
 }
 
@@ -45,4 +45,42 @@ test('pizza weights bottom heat 65%', () => {
   const app = load(); open(app, 9);
   app.$('top').value = 170; app.$('bot').value = 210; app.calc();
   assert.strictEqual(app.$('fan').textContent, '175°C');
+});
+
+const unit = (app, u) => app.$(u === 'F' ? 'uf' : 'uc').onclick();
+
+test('°F presets match the source figures, also after switching units', () => {
+  const app = load();
+  for (const [i, f] of [[0, '350'], [12, '325'], [13, '225'], [16, '425'], [9, '425']]) {
+    open(app, i); unit(app, 'F');
+    assert.strictEqual(app.$('top').value, f);
+    unit(app, 'C');
+    assert.strictEqual(app.$('top').value, String(app.items[i][1]));
+  }
+});
+
+test('cookies show the fan figure the source states', () => {
+  const app = load(); open(app, 6);
+  assert.strictEqual(app.$('fan').textContent, '175°C');
+  unit(app, 'F');
+  assert.strictEqual(app.$('fan').textContent, '350°F');
+});
+
+test('no start-checking tip when there is no time', () => {
+  const app = load(); app.$('item').value = 14; app.fill();
+  assert.doesNotMatch(app.$('tips').textContent, /Start checking/);
+});
+
+test('data lists stay in step', () => {
+  const app = load(), recipes = Object.keys(app.recipes).map(Number);
+  assert.deepStrictEqual([...app.cats.flatMap(c => [...c[2]])].sort((a, b) => a - b), recipes);
+  for (const i of recipes) assert.ok(app.items[i], 'no preset for recipe ' + i);
+  assert.strictEqual(app.trendCat.length, app.trending.length);
+});
+
+// app.js refers to items by index, so their positions must not move
+test('items keep their positions', () => {
+  const names = load().items.map(x => x[0]);
+  const fixed = { 4: 'Muffins', 6: 'Cookies', 8: 'Sandwich loaf', 9: 'Pizza', 11: 'Egg tarts', 13: 'Meringue', 14: 'Other (my own recipe)', 16: 'Focaccia', 17: 'Ciabatta', 18: 'Baguette', 19: 'Sourdough loaf', 23: 'Banana cake' };
+  for (const [i, n] of Object.entries(fixed)) assert.strictEqual(names[i], n);
 });

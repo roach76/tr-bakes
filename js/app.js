@@ -19,7 +19,10 @@ function applyFilter(){
 function setFlavours(){const f=flavours[$('item').value];$('flwrap').hidden=!f;
  $('flavour').replaceChildren(...['Plain',...(f||[]).map(x=>x[0])].map((n,i)=>new Option(n,i)));$('flavour').value='0'}
 const chosen=()=>(flavours[$('item').value]||[])[$('flavour').value-1];
-function fill(){setFlavours();const x=items[$('item').value],c=v=>unit==='F'?Math.round((v*9/5+32)/5)*5:v;$('top').value=c(x[1]);$('bot').value=c(x[2]);calc()}
+const toF=c=>Math.round((c*9/5+32)/5)*5;
+// preset [top, bottom] for the chosen item in the given unit
+function preset(u){const i=$('item').value,x=items[i];return [x[1],x[2]].map(v=>u==='F'?presetF[i]||toF(v):v)}
+function fill(){setFlavours();[$('top').value,$('bot').value]=preset(unit);calc()}
 function calc(){
  const t=parseFloat($('top').value),b=parseFloat($('bot').value),F=unit==='F';
  const lo=F?120:50,hi=F?570:300;
@@ -30,11 +33,13 @@ function calc(){
  const avg=t*(1-w)+b*w-cuts*(F?15:10);
  $('mode').textContent=delicate?'Set your oven, fan OFF, to':'Set your fan oven to';
  $('altl').textContent=delicate?'If the fan can’t be switched off':'Without fan';
- $('fan').textContent=ok?r(delicate?avg:avg-(F?25:20)):'–';
- $('conv').textContent=ok?r(delicate?avg-(F?25:20):avg):'–';
+ const stated=sourceFan[$('item').value],asPreset=preset(unit).every((v,n)=>v===[t,b][n]);
+ const fanTemp=stated&&asPreset?stated[F?1:0]-cuts*(F?15:10):avg-(F?25:20);
+ $('fan').textContent=ok?r(delicate?avg:fanTemp):'–';
+ $('conv').textContent=ok?r(delicate?fanTemp:avg):'–';
  const k={s:.8,m:1,l:1.25}[size];
  $('time').textContent=it[3]?(it[3]===it[4]?Math.round(it[3]*k):Math.round(it[3]*k)+'–'+Math.round(it[4]*k))+' min':'Follow recipe';
- $('why').textContent=ok?[delicate?'Delicate bake: no-fan figure shown first.':'',low?'Bottom heat counts for 65% for this bake.':'',cuts?'Includes '+cuts*(F?15:10)+'°'+unit+' reduction for pan or size.':''].filter(Boolean).join(' '):'';
+ $('why').textContent=ok?[delicate?'Delicate bake: no-fan figure shown first.':'',low?'Bottom heat counts for 65% for this bake.':'',stated&&asPreset?'Fan figure is the one the source gives.':'',cuts?'Includes '+cuts*(F?15:10)+'°'+unit+' reduction for pan or size.':''].filter(Boolean).join(' '):'';
  let tips=[];
  if(!ok)tips=['Enter both temperatures between '+lo+' and '+hi+'°'+unit+'.'];
  else{
@@ -50,7 +55,7 @@ function calc(){
   if(fl){tips.unshift(fl[0]+': '+fl[1]);if(/cheese|cheddar|parmesan|feta|sugar/i.test(fl[1]))tips.push('Cheese and sugar brown faster, so check early.')}
   if($('pan').selectedIndex===3)tips.push('Aluminium heats quickly and evenly: no temperature cut, but check the base a few minutes early. Pick the dark option if yours is dark or anodised.');
   if(it[6])tips.unshift('This bake is sensitive to fan air, so switch the fan off if you can.');
-  tips.push('Start checking '+(it[3]<=20?'2–3':'5')+' minutes before the shorter time.');
+  if(it[3])tips.push('Start checking '+(it[3]<=20?'2–3':'5')+' minutes before the shorter time.');
   if(!['9','13'].includes($('item').value))tips.push('If the top browns too fast, cover loosely with foil.');
  }
  drawRecipes();drawTrending();applyFilter();
@@ -97,7 +102,8 @@ function drawTrending(){
 }
 function setUnit(u){
  if(u===unit)return;
- for(const id of['top','bot']){const v=parseFloat($(id).value);if(!isNaN(v))$(id).value=Math.round((u==='F'?v*9/5+32:(v-32)*5/9)/5)*5}
+ const from=preset(unit),to=preset(u);
+ ['top','bot'].forEach((id,n)=>{const v=parseFloat($(id).value);if(!isNaN(v))$(id).value=v===from[n]?to[n]:u==='F'?toF(v):Math.round((v-32)*5/9/5)*5});
  unit=u;$('uc').setAttribute('aria-pressed',u==='C');$('uf').setAttribute('aria-pressed',u==='F');calc();
 }
 $('uc').onclick=()=>setUnit('C');$('uf').onclick=()=>setUnit('F');
