@@ -5,9 +5,10 @@
 - Keep each full source link visible. Only state a rating you have actually seen, and update the "seen on" date.
 - Choose top-rated sources (weigh score and number of ratings). Cakes must be moist. Butter and sponge cake stay separate.
 - No duplicate recipes and no contradictions between tips, add-ons and method.
-- Add-ons stay labelled as not from the source.
-- Trending: only current bakes, avoid ratings under 4.5. Keep `trendCat` in the same order as `trending`.
-- Presets in `items` must match each recipe's source oven. A new recipe needs an entry in `items`, `recipes` and `cats`.
-- `app.js` refers to items by index (heat weighting, two-temperature notes, foil tip), so do not reorder `items`.
+- Add-ons stay labelled as not from the source. So do scaled amounts and cup-to-gram weights.
+- Trending: only current bakes, avoid ratings under 4.5. Each `trending` entry has its own `cat`.
+- Each bake is one entry in `bakes` (`js/data.js`); its presets must match its source oven. The fields are described at the top of that file.
+- Keep each `id` unchanged once published: shared links and saved ticks use it.
+- If a file is added to or removed from the site, update `FILES` in `sw.js` and the copy step in `.github/workflows/pages.yml`.
 - Recipes stay at the top, converter below; opening a recipe shows its oven setting.
 - Run `npm test` after every change.

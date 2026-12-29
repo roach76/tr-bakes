@@ -2,15 +2,22 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TR Bakes</title>
+<meta name="theme-color" content="#b4481f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 <main>
 <h1>TR Bakes</h1><p>Tap a recipe to get its oven setting</p>
 <div class="units"><button id="uc" aria-pressed="true">°C</button><button id="uf" aria-pressed="false">°F</button></div>
+<input id="search" type="search" placeholder="Search recipes or ingredients" aria-label="Search recipes or ingredients">
+<label class="tick" id="wakewrap" hidden><input id="wake" type="checkbox"><span>Keep screen on while baking</span></label>
 <div id="chips" class="chips" role="group" aria-label="Recipe categories"></div>
 <p id="flournote" hidden>No wheat flour in these, but check the labels of fillings and other packaged ingredients if you’re avoiding gluten.</p>
-<div class="card" id="rcard"><strong>Recipes</strong><p>Ingredients, amounts and step order follow each linked source; the wording is shortened, so open the link for the full text and tips. Where a source doesn’t say fan or conventional, this page treats its temperature as conventional. Ratings were seen on 28 Dec 2026 and can change. Optional add-ons are mine; several contain nuts, dairy or sesame.</p><div id="recipes"></div></div>
+<div class="card" id="rcard"><strong>Recipes</strong><details class="about"><summary>About these recipes</summary><p>Ingredients, amounts and step order follow each linked source; the wording is shortened, so open the link for the full text and tips. Where a source doesn’t say fan or conventional, this page treats its temperature as conventional. Ratings were seen on 28 Dec 2026 and can change. Optional add-ons are mine; several contain nuts, dairy or sesame.</p></details><div id="recipes"></div></div>
+<p id="nomatch" class="card" hidden>No recipes match. Try another word, or choose All.</p>
 <div class="card" id="tcard"><strong>Trending now</strong><p>Popular in 2026, checked on 28 Dec 2026. Ingredients and steps follow each source, in short wording; not tested by me.</p><div id="trending"></div></div>
 <div id="conv-top">
 <div class="card">

@@ -19,8 +19,10 @@ To run the tests (needs Node 18 or later): `npm test`, or **Terminal > Run Task 
 |---|---|
 | `index.html` | Page layout |
 | `css/styles.css` | Colours and layout, light and dark |
-| `js/data.js` | Recipes, presets, categories, add-ons, trending |
-| `js/app.js` | Conversion and page behaviour |
+| `js/data.js` | All content: one entry per bake |
+| `js/app.js` | Conversion, search, links, ticks, scaling |
+| `sw.js`, `manifest.webmanifest`, `icons/` | Offline use and add-to-home-screen |
+| `.github/workflows/pages.yml` | Tests, then publishes to GitHub Pages |
 | `tests/smoke.test.js` | Checks the main calculations and recipe cards |
 | `CLAUDE.md` | Content rules, read automatically by Claude Code |
 
@@ -31,10 +33,19 @@ Subtract 10°C (15°F) for a dark, non-stick, glass or ceramic pan, and the same
 Subtract 20°C (25°F) for fan, then round to the nearest 5. Where a source states its own fan figure that differs, that figure is used (`sourceFan` in `js/data.js`).
 This is a rule of thumb and has not been oven-tested.
 
-## Using it on a phone
+## Website and phone
 
-The files need to be hosted on a web server (for example GitHub Pages or Cloudflare Pages).
-Check you are happy to share the recipe content before making a site public.
+The site is at https://roach76.github.io/tr-bakes/ and the repository is public.
+Each push to `main` runs the tests and publishes only if they pass.
+
+On a phone, open the site and choose **Add to Home screen** from the browser menu.
+Once it has loaded, it also opens without a signal.
+
+## Kitchen extras
+
+Search, a link to each recipe, ticks for ingredients and steps (saved on that device), keep screen on,
+scaling, and grams for cup measures. Scaled amounts and grams are extras, not from the recipe sources;
+cup weights come from King Arthur Baking's ingredient weight chart.
 
 ## Monthly recipe refresh
 
